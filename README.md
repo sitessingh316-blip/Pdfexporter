@@ -1,5 +1,5 @@
 # PDF Exporter
 
-Photos select karo, har photo ka alag PDF banta hai aur seedha share hota hai.
+Photos select karo, har photo ka alag PDF, seedha share.
 
-APK: Releases section mein.
+Settings > Pages > Branch main se on karo, phir link Chrome mein kholo.
