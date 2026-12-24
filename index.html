@@ -2,45 +2,51 @@
 <html lang="hi-Latn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
 <title>Photo to PDF</title>
-<meta name="claude:search" content="A photo to PDF converter. Select several photos and get a separate full quality PDF for each, saved one by one or together in a ZIP. JPG to PDF, image to PDF, in Hinglish.">
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--fg:#171a20;--mute:#626976;--line:#dde0e6;--acc:#1f5eff;--on:#fff;--err:#c62828}
-@media(prefers-color-scheme:dark){:root{--bg:#101216;--card:#191c22;--fg:#eef0f4;--mute:#9aa1ae;--line:#2c313a;--acc:#6b93ff;--on:#0b1020;--err:#ff8a80}}
-:root[data-theme="dark"]{--bg:#101216;--card:#191c22;--fg:#eef0f4;--mute:#9aa1ae;--line:#2c313a;--acc:#6b93ff;--on:#0b1020;--err:#ff8a80}
-:root[data-theme="light"]{--bg:#f4f5f7;--card:#fff;--fg:#171a20;--mute:#626976;--line:#dde0e6;--acc:#1f5eff;--on:#fff;--err:#c62828}
+:root{--bg:#f5f6fa;--card:#fff;--fg:#14161f;--mute:#656b7a;--line:#e4e6ee;--acc:#4f46e5;--soft:#eeedfd;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0f14;--card:#181a22;--fg:#eef0f6;--mute:#9ba1b2;--line:#2a2d39;--acc:#8b85ff;--soft:#22213a;--on:#0e0f14}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
-main{max-width:620px;margin:auto;padding:20px 16px 40px}h1{font-size:1.5rem;margin:0 0 4px}p{margin:0;color:var(--mute)}
-button,.pick{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:10px 14px;cursor:pointer}
-.pick{display:block;text-align:center;margin:18px 0 12px;padding:22px;border:2px dashed var(--acc);color:var(--acc)}
-.pick input{position:absolute;opacity:0;width:1px;height:1px}.pick:focus-within{outline:3px solid var(--acc)}
-button.main{background:var(--acc);color:var(--on);border-color:var(--acc)}button:disabled{opacity:.5}
-label.opt{display:flex;justify-content:space-between;gap:12px;align-items:center}
-select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
-.all{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.all button{flex:1}
-ul{list-style:none;padding:0;margin:0}li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
-img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
-.info{flex:1;min-width:0}.info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.info span{font-size:.85rem;color:var(--mute)}.info .err{color:var(--err)}
-#msg{margin:10px 0;min-height:1.4em}[hidden]{display:none!important}
+main{max-width:960px;margin:auto;padding:20px 16px 170px}
+header h1{margin:0;font-size:1.6rem;letter-spacing:-.02em}header p{margin:2px 0 16px;color:var(--mute)}
+button,select,input.name{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+button{font-weight:600;cursor:pointer}button:disabled{opacity:.5}
+button.main{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.drop{display:block;text-align:center;padding:30px 16px;border:2px dashed var(--acc);background:var(--soft);border-radius:18px;cursor:pointer}
+.drop b{display:block;color:var(--acc);font-size:1.15rem}.drop span{color:var(--mute);font-size:.9rem}
+.drop.over{border-style:solid}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:3px solid var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 12px}.tools button,.tools select{padding:7px 10px;font-size:.9rem}.tools label{font-size:.9rem}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;min-width:0}
+.thumb{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft)}
+.thumb img{width:100%;height:100%;object-fit:contain;transition:transform .2s}
+input.name{width:100%;margin-top:8px;padding:7px 9px;font-size:.9rem;border-radius:9px}
+.meta{font-size:.8rem;color:var(--mute);margin:4px 2px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.row button{padding:8px 0;border-radius:9px;font-size:.85rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar div{max-width:928px;margin:auto}.bar .btns{display:flex;gap:8px}.btns button{flex:1}.btns .main{flex:2}
+progress{width:100%;height:6px;accent-color:var(--acc)}#msg{margin:0 0 8px;font-size:.9rem;min-height:1.3em}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<h1>Photo to PDF</h1>
-<p>Har photo ka alag PDF, poori quality mein. Photos aapke phone se bahar upload nahi hoti.</p>
-<label class="pick">+ Photos select karo<input id="file" type="file" accept="image/*" multiple></label>
-<label class="opt">Page size
-<select id="size"><option value="photo">Photo jitna (bina border)</option><option value="a4">A4</option></select></label>
-<div class="all" id="all" hidden>
-<button class="main" id="share">Share karo</button>
-<button id="zip">Sab ek ZIP mein save karo</button>
-<button id="each">Ek-ek PDF save karo</button>
-<button id="clear">Clear</button>
+<header><h1>Photo to PDF</h1><p>Har photo ka alag PDF. Photos phone se bahar upload nahi hoti.</p></header>
+<label class="drop" id="drop"><b>+ Photos add karo</b><span>JPG, PNG, WebP</span><input id="file" type="file" accept="image/*" multiple></label>
+<div class="tools" id="tools" hidden>
+<strong id="count"></strong>
+<label>Page <select id="size"><option value="photo">Photo jitna</option><option value="a4">A4</option></select></label>
+<button id="clear">Sab hatao</button>
 </div>
-<p id="msg" role="status"></p>
 <ul id="list"></ul>
 </main>
+<div class="bar" id="bar" hidden><div>
+<progress id="prog" max="1" value="0" hidden></progress>
+<p id="msg" role="status"></p>
+<div class="btns"><button class="main" id="share">Share karo</button><button id="zip">ZIP save</button></div>
+</div></div>
 <script>
 /*core*/
 const enc = s => new TextEncoder().encode(s);
@@ -112,12 +118,9 @@ function makeZip(files){
 }
 /*end core*/
 const $=id=>document.getElementById(id);
-let items=[],busy=false;
+let items=[],busy=false,ready=null;
 const say=t=>$('msg').textContent=t;
 const mb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB';
-let dl=null;
-const dlReady=(async()=>{try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){dl=null}})();
-
 async function readImage(file){
   const bytes=new Uint8Array(await file.arrayBuffer()),j=jpegInfo(bytes);
   if(j&&j.bits===8)return{...j,data:bytes,filter:'DCTDecode'};
@@ -130,58 +133,74 @@ async function readImage(file){
   const z=await new Response(new Blob([rgb]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer();
   return{w:c.width,h:c.height,comps:3,orient:1,data:new Uint8Array(z),filter:'FlateDecode'};
 }
-const pdfFor=async it=>makePdf(await readImage(it.file),$('size').value);
-
-async function save(filename,data,type){
-  await dlReady;
-  if(dl){await dl.save({filename,data:new Blob([data],{type})});return}
-  if(window.claude)throw new Error('Yahan download available nahi hai');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=filename;
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+/* 90 degree clockwise turn expressed as EXIF orientation */
+const CW={1:6,6:3,3:8,8:1,2:7,7:4,4:5,5:2};
+async function pdfFor(it){
+  const img=await readImage(it.file);
+  for(let i=0;i<it.turn;i++)img.orient=CW[img.orient||1];
+  return makePdf(img,$('size').value);
 }
-async function run(fn){
-  if(busy)return;busy=true;
-  document.querySelectorAll('button,#file').forEach(b=>b.disabled=true);
-  try{await fn()}catch(e){say('Nahi hua: '+(e&&e.message||e&&e.code||'save cancel ho gaya'))}
-  busy=false;document.querySelectorAll('button,#file').forEach(b=>b.disabled=false);
+const clean=t=>t.replace(/[^\p{L}\p{M}\p{N} ._-]/gu,'_').replace(/^\.+/,'').trim().slice(0,80)||'photo';
+/* final file names, without duplicates */
+function names(){
+  const used=new Set();
+  return items.map(it=>{const base=clean(it.name);let n=base+'.pdf',k=2;while(used.has(n.toLowerCase()))n=`${base}-${k++}.pdf`;used.add(n.toLowerCase());return n});
 }
-async function allPdfs(){
-  const out=[],bad=[];
-  for(let i=0;i<items.length;i++){
-    say(`PDF ban raha hai ${i+1}/${items.length}...`);
-    try{out.push({name:items[i].name,data:await pdfFor(items[i])})}catch(e){bad.push(items[i].file.name)}
-  }
-  if(!out.length)throw new Error('koi photo convert nahi hui');
-  return{out,note:bad.length?' Ye nahi bani: '+bad.join(', '):''};
+function changed(){
+  ready=null;$('share').textContent='Share karo';$('prog').hidden=true;
+  $('tools').hidden=$('bar').hidden=!items.length;
+  $('count').textContent=`${items.length} photo, ${mb(items.reduce((n,i)=>n+i.file.size,0))}`;
+  say('');
 }
-function uniqueName(file){
-  const base=file.name.replace(/\.[^.]*$/,'').replace(/[^\p{L}\p{M}\p{N} ._-]/gu,'_').replace(/^\.+/,'').slice(0,80)||'photo';
-  let n=base+'.pdf',k=2;while(items.some(x=>x.name.toLowerCase()===n.toLowerCase()))n=`${base}-${k++}.pdf`;return n;
+function el(tag,props){return Object.assign(document.createElement(tag),props)}
+function card(it){
+  const li=el('li'),box=el('div',{className:'thumb'}),img=el('img',{src:it.url,alt:''}),row=el('div',{className:'row'});
+  const name=el('input',{className:'name',value:it.name,ariaLabel:'PDF ka naam'});
+  name.oninput=()=>{it.name=name.value;changed()};
+  const turn=el('button',{textContent:'↻',title:'Ghumao',ariaLabel:'Ghumao'});
+  turn.onclick=()=>{it.turn=(it.turn+1)%4;img.style.transform=`rotate(${it.turn*90}deg)`;changed()};
+  const save=el('button',{textContent:'Save'});
+  save.onclick=()=>run(async()=>{const n=names()[items.indexOf(it)],pdf=await pdfFor(it);download(n,pdf,'application/pdf');say(`${n} save ho gaya (${mb(pdf.length)})`)});
+  const del=el('button',{textContent:'✕',title:'Hatao',ariaLabel:'Hatao'});
+  del.onclick=()=>{URL.revokeObjectURL(it.url);items.splice(items.indexOf(it),1);li.remove();changed()};
+  box.append(img);row.append(turn,save,del);li.append(box,name,el('div',{className:'meta',textContent:mb(it.file.size)}),row);
+  return li;
 }
 function add(files){
   for(const file of files){
-    const it={file,name:uniqueName(file),url:URL.createObjectURL(file)};items.push(it);
-    const li=document.createElement('li'),img=new Image(),info=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),btn=document.createElement('button');
-    img.src=it.url;img.alt='';info.className='info';b.textContent=it.name;s.textContent=mb(file.size);btn.textContent='PDF';
-    btn.onclick=()=>run(async()=>{say('PDF ban raha hai...');const pdf=await pdfFor(it);await save(it.name,pdf,'application/pdf');say(`${it.name} save ho gaya (${mb(pdf.length)})`)});
-    info.append(b,s);li.append(img,info,btn);$('list').append(li);
+    if(!file.type.startsWith('image/')&&!/\.(jpe?g|png|webp|gif|bmp|heic)$/i.test(file.name))continue;
+    const it={file,name:file.name.replace(/\.[^.]*$/,''),turn:0,url:URL.createObjectURL(file)};
+    items.push(it);$('list').append(card(it));
   }
-  $('all').hidden=!items.length;
-  if(items.length)say(items.length+' photo select hui');
+  changed();
+}
+function download(filename,data,type){
+  const a=el('a',{href:URL.createObjectURL(new Blob([data],{type})),download:filename});
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+const controls=()=>document.querySelectorAll('button,input,select');
+async function run(fn){
+  if(busy)return;busy=true;controls().forEach(b=>b.disabled=true);
+  try{await fn()}catch(e){say('Nahi hua: '+(e&&e.message||'dobara try karo'))}
+  busy=false;controls().forEach(b=>b.disabled=false);
+}
+async function allPdfs(){
+  const out=[],bad=[],list=names(),p=$('prog');p.hidden=false;p.max=items.length;
+  for(let i=0;i<items.length;i++){
+    say(`PDF ban raha hai ${i+1}/${items.length}...`);p.value=i;
+    try{out.push({name:list[i],data:await pdfFor(items[i])})}catch(e){bad.push(items[i].file.name)}
+  }
+  p.value=items.length;
+  if(!out.length)throw new Error('koi photo convert nahi hui');
+  return{out,note:bad.length?' Ye nahi bani: '+bad.join(', '):''};
 }
 $('file').onchange=e=>{add(e.target.files);e.target.value=''};
-$('clear').onclick=()=>{items.forEach(i=>URL.revokeObjectURL(i.url));items=[];$('list').textContent='';$('all').hidden=true;say('')};
-$('each').onclick=()=>run(async()=>{
-  let n=0;
-  for(const it of items){say(`Save ho raha hai ${n+1}/${items.length}...`);await save(it.name,await pdfFor(it),'application/pdf');n++;await new Promise(r=>setTimeout(r,600))}
-  say(n+' PDF save kiye');
-});
-$('zip').onclick=()=>run(async()=>{const{out,note}=await allPdfs();await save('photo-pdfs.zip',makeZip(out),'application/zip');say(`${out.length} PDF wali ZIP save hui.${note}`)});
-/* share: build first, then share on a second tap (browser needs a fresh tap) */
-let ready=null;
-const resetShare=()=>{ready=null;$('share').textContent='Share karo'};
-$('file').addEventListener('change',resetShare);$('clear').addEventListener('click',resetShare);$('size').onchange=resetShare;
-const noShare='Is browser mein share nahi ho sakta. Chrome mein https link se kholo, ya ZIP save karo.';
+const drop=$('drop');
+for(const t of['dragover','dragleave','drop'])drop.addEventListener(t,e=>{e.preventDefault();drop.classList.toggle('over',t==='dragover');if(t==='drop'&&!busy)add(e.dataTransfer.files)});
+$('clear').onclick=()=>{items.forEach(i=>URL.revokeObjectURL(i.url));items=[];$('list').textContent='';changed()};
+$('size').onchange=changed;
+$('zip').onclick=()=>run(async()=>{const{out,note}=await allPdfs();download('photo-pdfs.zip',makeZip(out),'application/zip');say(`ZIP save hui.${note}`)});
+const noShare='Is browser mein share nahi ho sakta. Chrome mein kholo, ya ZIP save karo.';
 $('share').onclick=()=>{
   if(!navigator.share||!navigator.canShare){say(noShare);return}
   if(ready){
